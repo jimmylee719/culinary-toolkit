@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<!-- [SEO] 聲明主要語言為繁體中文 -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 
+    [SEO] 全新優化的標題，涵蓋所有功能
+    -->
+    <title>餐飲專業工具箱 | 食譜成本計算 & 烹飪單位換算 (Culinary Toolkit | Recipe Cost & Unit Converter)</title>
+
+    <!-- 
+    [SEO] 全新優化的雙語描述，針對全球使用者 
+    -->
+    <meta name="description" content="專為全球餐飲業者與料理愛好者設計的一站式工具。包含專業食譜成本計算機、烹飪單位換算器，以及餐飲永續經營指南。A one-stop toolkit for chefs and home cooks worldwide. Features a professional recipe cost calculator, culinary unit converter, and a guide to sustainable kitchen practices.">
+    
+    <!-- 
+    [SEO] 合併並擴展的關鍵字 
+    -->
+    <meta name="keywords" content="食譜成本, 成本計算, 單位換算, 烹飪換算, 烘焙成本, 餐廳定價, 毛利率, 食物浪費, 廚房永續, recipe costing, food cost calculator, menu pricing, culinary converter, unit converter, baking conversion, food waste, sustainability">
+
+    <!-- 
+    [SEO] 更新 JSON-LD 結構化資料，涵蓋所有功能 
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "餐飲專業工具箱 (Culinary Toolkit)",
+      "description": "一站式餐飲管理工具，提供食譜成本計算、烹飪單位換算以及廚房永續經營指南。A one-stop toolkit for culinary management, featuring a recipe cost calculator, unit converter, and sustainability guide.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires HTML5 and JavaScript",
+      "featureList": [
+        "Recipe Cost Calculator",
+        "Culinary Unit Converter",
+        "Food Waste & Sustainability Guide"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0"
+      }
+    }
+    </script>
+
+    <!-- 
+    [STYLE] 合併所有 CSS 樣式於此
+    -->
+    <style>
+        :root {
+            /* 統一的品牌顏色 */
+            --bg-color: #f8f9fa;
+            --card-bg-color: #ffffff;
+            --text-color: #212529;
+            --secondary-text-color: #6c757d;
+            --accent-color: #28a745; /* 主題色 (來自成本計算機) */
+            --accent-color-blue: #007bff; /* 次要主題色 (來自單位換算器) */
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --danger-color: #dc3545;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+        
+        /* --- 1. 全域與導覽列 --- */
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 95%;
+            max-width: 960px; /* 擴大最大寬度以容納更多內容 */
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* [NEW] 主要頁首 */
+        .site-header {
+            background-color: var(--card-bg-color);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px var(--shadow-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .site-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .main-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+            display: flex;
+            flex-wrap: wrap; /* 允許換行 */
+            justify-content: center;
+            gap: 15px;
+        }
+        .main-nav a {
+            text-decoration: none;
+            color: var(--secondary-text-color);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+            cursor: pointer;
+        }
+        .main-nav a:hover {
+            background-color: #f1f1f1;
+            color: var(--text-color);
+        }
+        .main-nav a.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        @media (min-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .main-nav ul {
+                margin: 0;
+            }
+        }
+
+        /* [NEW] SPA 頁面切換邏輯 */
+        .page-content {
+            display: none; /* 預設隱藏所有頁面 */
+        }
+        .page-content.active {
+            display: block; /* 只顯示啟用的頁面 */
+        }
+
+        /* --- 2. 通用卡片樣式 --- */
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .card-header h3 { margin: 0; font-size: 1.2rem; }
+        .card-footer-note {
+            font-size: 0.85rem;
+            color: var(--secondary-text-color);
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- 3. 表單與按鈕 --- */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-size: 0.9rem; color: var(--secondary-text-color); margin-bottom: 5px; }
+        
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #fff;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.25);
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+          -webkit-appearance: none; margin: 0;
+        }
+        input[type=number] { -moz-appearance: textfield; }
+
+        .btn {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background-color: var(--accent-color); color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .btn-danger { background-color: var(--danger-color); color: white; padding: 5px 10px; font-size: 0.9rem; }
+        .add-btn-container { margin-top: 20px; text-align: right; }
+
+        /* --- 4. 成本計算機 (Calculator) 專用 --- */
+        .list-header {
+            display: grid;
+            gap: 10px;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--secondary-text-color);
+        }
+        .ingredients-header-grid { grid-template-columns: 3fr 1.2fr 1.2fr 1.5fr 1.2fr 1.5fr auto; }
+        .cooking-header-grid { grid-template-columns: 1fr 1fr auto; }
+        .ingredient-row {
+            display: grid;
+            grid-template-columns: 3fr 1.2fr 1.2fr 1.5fr 1.2fr 1.5fr auto;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .cooking-row { 
+            display: grid;
+            grid-template-columns: 1fr 1fr auto; 
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .ingredient-row select, .cooking-row select { font-size: 0.9rem; }
+        
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .result-item { background-color: var(--bg-color); padding: 15px; border-radius: 8px; }
+        .result-item h4 { margin: 0 0 10px 0; color: var(--secondary-text-color); font-weight: 500; }
+        .result-item p { margin: 0; font-size: 1.8rem; font-weight: bold; color: var(--accent-color); }
+        .result-item.total-summary .result-item { text-align: center; background: none; padding: 0; }
+        .result-item .total { font-size: 2.2rem; color: #343a40; }
+
+        /* --- 5. 單位換算 (Converter) 專用 --- */
+        .converter-tool-card {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .converter-row { display: flex; gap: 15px; }
+        .converter-row input { flex: 1; min-width: 0; }
+        .converter-row select { flex: 1; }
+        .converter-tool-card input:focus, .converter-tool-card select:focus {
+            border-color: var(--accent-color-blue);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+        .swap-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+            gap: 20px;
+        }
+        #swap-button, #reset-button {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.2s;
+            color: var(--secondary-text-color);
+        }
+        #swap-button:hover, #reset-button:hover { background-color: var(--bg-color); }
+        #swap-button:active { transform: scale(0.95) rotate(180deg); }
+        #reset-button:active { transform: scale(0.95) rotate(-180deg); }
+        #swap-button svg { transform: rotate(90deg); }
+
+        /* --- 6. 靜態內容頁面 (About, Privacy, Sustainability) --- */
+        .static-content h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .static-content h3 {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .static-content p, .static-content ul {
+            line-height: 1.8;
+            color: #343a40;
+            margin-bottom: 1.5rem;
+        }
+        .static-content ul { padding-left: 20px; }
+        .static-content li { margin-bottom: 0.5rem; }
+        .static-content strong { color: var(--accent-color); }
+        .static-content .source-citation {
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+            border-left: 3px solid var(--border-color);
+            padding-left: 15px;
+            font-style: italic;
+        }
+
+        /* --- 7. 廣告 & 頁尾 --- */
+        #google-ad-container { 
+            width: 100%; 
+            max-width: 960px;
+            min-height: 90px; 
+            margin: 20px auto; 
+            border: 1px dashed var(--border-color); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: var(--secondary-text-color); 
+            background-color: #f1f1f1; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+        }
+        footer { 
+            text-align: center; 
+            margin-top: auto; /* 推至底部 */
+            padding: 20px; 
+            color: var(--secondary-text-color); 
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg-color);
+        }
+        
+        /* --- 8. 響應式調整 --- */
+        @media (max-width: 768px) {
+            /* 成本計算機RWD */
+            .list-header { display: none; }
+            .ingredient-row, .cooking-row {
+                grid-template-columns: 1fr;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 10px;
+                position: relative;
+            }
+            .ingredient-row > *, .cooking-row > * {
+                margin-bottom: 5px;
+            }
+            .delete-btn {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+            }
+            .results-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+    [NEW] 共用的頁首和 SPA 導覽列
+    -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="site-title">餐飲專業工具箱 Culinary Toolkit 🧰</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a data-page="calculator" class="active">成本計算 (Cost)</a></li>
+                    <li><a data-page="converter">單位換算 (Units)</a></li>
+                    <li><a data-page="sustainability">永續指南 (Guide)</a></li>
+                    <li><a data-page="about">關於我們 (About)</a></li>
+                    <li><a data-page="privacy">隱私權 (Privacy)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 
+    [NEW] 主要內容容器 
+    -->
+    <main class="container">
+
+        <!-- 
+        ========================================
+        頁面 1: 食譜成本計算機 (預設顯示)
+        (來自 index.html)
+        ========================================
+        -->
+        <section id="page-calculator" class="page-content active">
+            
+            <header style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; margin: 0;">食譜成本計算機</h2>
+                <h3 style="font-size: 1.1rem; font-weight: 400; color: var(--secondary-text-color); margin: 5px 0 0 0;">Recipe Cost Calculator</h3>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>成本設定 (Cost Settings)</h3>
+                    <button class="btn btn-secondary" id="reset-all-btn">一鍵重置 (Reset All)</button>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="electricity-cost">每度電價格 (NTD$/kWh)</label>
+                        <input type="number" id="electricity-cost" value="5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="gas-cost">瓦斯/每小時/費用 (Gas/per Hour/NTD$)</label>
+                        <input type="number" id="gas-cost" value="15" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="markup">毛利率 (%) (Gross Margin %)</label>
+                        <select id="markup"></select>
+                    </div>
+                </div>
+                <div class="card-footer-note">
+                    * 瓦斯成本請依據您當地的瓦斯帳單與爐具功率(BTU)估算，預設值為參考。
+                    (Please estimate gas cost based on your local utility bill and stove's BTU rating. The default value is a reference.)
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>食譜資訊 (Recipe Info)</h3>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="recipe-name">食譜名稱 (Recipe Name)</label>
+                        <input type="text" id="recipe-name" placeholder="例如：法式檸檬塔">
+                    </div>
+                    <div class="form-group">
+                        <label for="servings">產出份數 (Servings)</label>
+                        <input type="number" id="servings" value="1" min="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>食材成本 (Ingredients Cost)</h3>
+                </div>
+                <div class="list-header ingredients-header-grid">
+                    <div>食材名稱 (Name)</div>
+                    <div>進價 (NTD$)</div>
+                    <div>數量 (Qty)</div>
+                    <div>單位 (Unit)</div>
+                    <div>用量 (Used)</div>
+                    <div>單位 (Unit)</div>
+                    <div></div>
+                </div>
+                <div id="ingredients-list"></div>
+                <div class="add-btn-container">
+                    <button class="btn btn-primary" id="add-ingredient-btn">+ 新增食材 (Add Ingredient)</button>
+                </div>
+                <div class="card-footer-note">
+                    * 炭火、木柴等燃料成本，可在此處作為一個食材項目輸入。
+                    (Costs for fuel like charcoal or wood can be entered here as an ingredient item.)
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>烹飪成本 (Cooking Cost)</h3>
+                </div>
+                <div class="list-header cooking-header-grid">
+                    <div>烹飪設備 (Appliance)</div>
+                    <div>使用時間 (Time)</div>
+                    <div></div>
+                </div>
+                <div id="cooking-steps-list"></div>
+                <div class="add-btn-container">
+                    <button class="btn btn-primary" id="add-cooking-step-btn">+ 新增烹飪步驟 (Add Step)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>成本分析 (Cost Analysis)</h3>
+                </div>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <h4>食材總成本 (NTD$)</h4>
+                        <p id="total-ingredient-cost">NTD$ 0.00</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>烹飪總成本 (NTD$)</h4>
+                        <p id="total-cooking-cost">NTD$ 0.00</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>每份成本 (NTD$/Serving)</h4>
+                        <p id="cost-per-serving">NTD$ 0.00</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>每份建議售價 (Price/Serving)</h4>
+                        <p id="suggested-price">NTD$ 0.00</p>
+                    </div>
+                </div>
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 20px 0;">
+                <div class="results-grid total-summary">
+                    <div class="result-item">
+                        <h4>全部總成本 (Grand Total)</h4>
+                        <p class="total" id="grand-total-cost">NTD$ 0.00</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>總建議營收 (Total Revenue)</h4>
+                        <p class="total" id="total-revenue">NTD$ 0.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+        ========================================
+        頁面 2: 單位換算器
+        (來自 index1.html)
+        ========================================
+        -->
+        <section id="page-converter" class="page-content">
+            <header style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; margin: 0;">餐飲單位換算</h2>
+                <h3 style="font-size: 1.1rem; font-weight: 400; color: var(--secondary-text-color); margin: 5px 0 0 0;">Culinary Unit Conversion Helper</h3>
+            </header>
+
+            <div class="card converter-tool-card">
+                <section aria-label="Converter A">
+                    <div class="converter-row">
+                        <input type="number" id="inputA" value="1" aria-label="輸入 A">
+                        <select id="selectA" aria-label="單位 A"></select>
+                    </div>
+                </section>
+                
+                <div class="swap-container">
+                    <button id="swap-button" title="交換單位 (Swap Units)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5m14-7a.5.5 0 0 1-.5.5H2.707l3.147-3.146a.5.5 0 1 1-.708-.708l-4 4a.5.5 0 0 1 0 .708l4 4a.5.5 0 1 1 .708-.708L2.707 5.5H14.5a.5.5 0 0 1 .5-.5"/>
+                        </svg>
+                    </button>
+                    <button id="reset-button" title="清除重設 (Clear & Reset)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                          <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <section aria-label="Converter B">
+                    <div class="converter-row">
+                        <input type="number" id="inputB" aria-label="輸入 B">
+                        <select id="selectB" aria-label="單位 B"></select>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- 
+        ========================================
+        頁面 3: [NEW] AdSense 永續指南
+        ========================================
+        -->
+        <section id="page-sustainability" class="page-content">
+            <div class="card static-content">
+                <h2>餐飲永續指南：從精準到利潤</h2>
+                <h3>Culinary Sustainability Guide: From Precision to Profit</h3>
+                
+                <p>在當今的餐飲業，永續經營不再只是一個口號，而是攸關成本與品牌聲譽的核心策略。全球餐飲業每年浪費的食物價值高達數千億美元。本指南將探討如何透過精準的工具，將食物浪費轉化為實際利潤。</p>
+                <p>In today's culinary world, sustainability is no longer just a buzzword; it's a core strategy tied directly to cost and brand reputation. The global food service industry loses hundreds of billions of dollars annually to food waste. This guide explores how to turn that waste into profit using precise tools.</p>
+
+                <p class="source-citation">
+                    根據聯合國糧食及農業組織 (FAO) 的數據，全球每年約有三分之一的食物 (約 13 億噸) 被損失或浪費。餐飲服務業是造成這種浪費的主要環節之一。
+                    <br>
+                    (According to the UN Food and Agriculture Organization (FAO), roughly one-third of all food produced globally for human consumption—approximately 1.3 billion tonnes—is lost or wasted each year. The foodservice sector is a major contributor.)
+                </p>
+
+                <h3>1. 浪費的代價：不只是食材 (The Cost of Waste: More Than Ingredients)</h3>
+                <p>當您丟棄一份食材時，您丟棄的不僅是食材的採購成本。您同時也丟棄了：</p>
+                <ul>
+                    <li><strong>隱藏成本 (Hidden Costs):</strong> 烹飪該食材所耗費的電力或瓦斯。</li>
+                    <li><strong>勞動成本 (Labor Costs):</strong> 處理、烹飪該食材的人力時間。</li>
+                    <li><strong>潛在利潤 (Potential Profit):</strong> 該食材本應帶來的營業收入。</li>
+                </ul>
+                <p><strong>解決方案：</strong> 使用 <strong><a data-page-link="calculator">食譜成本計算機</a></strong>，您可以清楚地看到每一項食材、每一度電、每一分鐘的瓦斯在總成本中所佔的比例。這有助於您識別出「高成本、高浪費」的風險點。</p>
+                <p>When you discard an ingredient, you're throwing away more than its purchase price. You're also losing the hidden costs of electricity or gas used to cook it, the labor spent preparing it, and the potential profit it should have generated. <strong>Solution:</strong> By using the <strong><a data-page-link="calculator">Recipe Cost Calculator</a></strong>, you can clearly see the percentage of total cost attributed to each ingredient and energy source, helping you identify high-cost, high-waste risks.</p>
+
+                <h3>2. 精準的力量：告別「大約」 (The Power of Precision: Goodbye to "About")</h3>
+                <p>在專業廚房中，「少許」、「適量」是經驗的展現，但在成本控制上卻是災難。不一致的份量是造成食物成本波動和品質不穩定的主因。</p>
+                <p><strong>解決方案：</strong> 建立標準化食譜 (Standardized Recipes) 的第一步，就是統一單位。使用 <strong><a data-page-link="converter">烹飪單位換算器</a></strong>，將食譜從「杯」和「湯匙」轉換為精確的「公克 (g)」和「毫升 (ml)」，能確保：</p>
+                <ul>
+                    <li><strong>品質一致 (Consistency):</strong> 每位廚師都能製作出相同品質的菜餚。</li>
+                    <li><strong>成本可控 (Cost Control):</strong> 精確控制用量，杜絕過度使用昂貴食材。</li>
+                </ul>
+                <p>In a professional kitchen, inconsistent portioning is a primary cause of food cost fluctuations. <strong>Solution:</strong> The first step to standardizing recipes is standardizing units. Use the <strong><a data-page-link="converter">Culinary Unit Converter</a></strong> to convert all recipes from vague "cups" and "tbsp" to precise "grams (g)" and "milliliters (ml)". This ensures consistency in both quality and cost.</p>
+
+                <h3>3. 永續的實踐：FIFO 與庫存 (Sustainable Practices: FIFO & Inventory)</h3>
+                <p>有效的庫存管理是減少浪費的基石。執行「先進先出」(First-In, First-Out, FIFO) 原則，確保優先使用即將到期的食材，是餐飲業的黃金準則。</p>
+                <p class="source-citation">
+                    美國環保署 (EPA) 指出，實施食物浪費追蹤和庫存管理策略的餐廳，通常可以在六個月內將食物成本降低 2% 至 6%。
+                    <br>
+                    (The U.S. Environmental Protection Agency (EPA) notes that restaurants implementing food waste tracking and inventory strategies often see a 2-6% reduction in food costs within six months.)
+                </p>
+                <p><strong>實踐：</strong> 定期使用您的**成本計算機**來審核您的採購單價。當您發現某項食材的採購成本（例如「進價」）持續上升時，這就是一個訊號，提醒您去尋找替代品、調整食譜，或透過更精準的**單位換算**來減少其在非必要環節的使用。</p>
+                <p><strong>Action:</strong> Regularly use your <strong>Cost Calculator</strong> to review purchase prices. When you see an ingredient's cost rising, it's a signal to find alternatives, adjust the recipe, or use the <strong>Unit Converter</strong> to ensure it's not being overused in non-critical applications.</p>
+            </div>
+        </section>
+
+
+        <!-- 
+        ========================================
+        頁面 4: 關於我們
+        (來自 about.html, 已優化)
+        ========================================
+        -->
+        <section id="page-about" class="page-content">
+            <div class="card static-content">
+                <h2>關於我們 (About Us)</h2>
+                
+                <p>「餐飲專業工具箱」的誕生，源自一個簡單的信念：**專業，始於精準**。我們相信，無論是世界級餐廳的主廚，還是熱情的家庭烘焙師，都應該擁有最好的工具來將創意轉化為可持續的成功。</p>
+                <p>The "Culinary Toolkit" was born from a simple belief: **professionalism begins with precision**. We believe that everyone, from world-class chefs to passionate home bakers, deserves the best tools to turn their creativity into sustainable success.</p>
+
+                <h3>我們的使命 (Our Mission)</h3>
+                <p>我們致力於提供一個快速、準確、且完全免費的線上工具平台。我們整合了餐飲業最關鍵的兩個環節：</p>
+                <ul>
+                    <li><strong>成本控制 (Cost Control):</strong> 我們的「食譜成本計算機」不僅計算食材，還將電力、瓦斯等隱藏的能源成本納入考量，幫助您精準定價，確保每一份出品都能獲利。</li>
+                    <li><strong>精準執行 (Precise Execution):</strong> 我們的「烹飪單位換算器」支援全球多種烹飪單位，從公制到英制，從專業到家用，消除食譜轉換的障礙。</li>
+                </ul>
+                
+                <p>We are dedicated to providing a fast, accurate, and completely free online toolkit. We integrate two of the most critical components of the culinary industry:</p>
+                <ul>
+                    <li><strong>Cost Control:</strong> Our "Recipe Cost Calculator" goes beyond ingredients to include hidden energy costs (electricity, gas), helping you price accurately and ensure every dish is profitable.</li>
+                    <li><strong>Precise Execution:</strong> Our "Culinary Unit Converter" supports a wide array of global units, breaking down barriers between metric and imperial, professional and home recipes.</li>
+                </ul>
+
+                <h3>聯繫我們 (Contact)</h3>
+                <p>本站由 <a href="mailto:skadoosh.ai.lab@gmail.com">skadoosh.ai.lab@gmail.com</a> 維護。如果您有任何功能建議、發現任何錯誤，或希望有商務合作，我們都非常歡迎您的來信！</p>
+                <p>This site is maintained by <a href="mailto:skadoosh.ai.lab@gmail.com">skadoosh.ai.lab@gmail.com</a>. We welcome your feedback, feature requests, bug reports, or partnership inquiries!</p>
+            </div>
+        </section>
+
+        <!-- 
+        ========================================
+        頁面 5: 隱私權政策
+        (來自 privacy-policy.html, 已優化)
+        ========================================
+        -->
+        <section id="page-privacy" class="page-content">
+            <div class="card static-content">
+                <h2>隱私權政策 (Privacy Policy)</h2>
+                <p><strong>最後更新 (Last Updated): 2025-10-27</strong></p>
+                
+                <p>歡迎您使用「餐飲專業工具箱」（以下簡稱「本網站」）。我們非常重視您的隱私權。本政策旨在說明我們如何處理您的資訊。</p>
+                <p>Welcome to the "Culinary Toolkit" ("this site"). We take your privacy seriously. This policy explains how we handle your information.</p>
+
+                <h3>1. 資訊收集 (Information We Collect)</h3>
+                <p><strong>本網站是一個純客戶端工具 (Client-Side Tool)。</strong></p>
+                <ul>
+                    <li><strong>無個人資料 (No Personal Data):</strong> 我們不會要求您註冊帳號，也不會收集任何個人身份資訊 (PII)，例如您的姓名、Email 地址或電話號碼。</li>
+                    <li><strong>無伺服器儲存 (No Server Storage):</strong> 您在「食譜成本計算機」或「單位換算器」中輸入的所有資料（例如食材名稱、價格、食譜份數）**僅儲存在您的本機瀏覽器中**。我們無法存取、查看或儲存這些資料。當您清除瀏覽器快取或更換裝置時，這些資料將會遺失。</li>
+                </ul>
+                <p>All data you enter (ingredient names, prices, quantities) is **stored only locally in your browser**. We do not have access to, nor do we store, this information on any server.</p>
+
+                <h3>2. 第三方服務 (Third-Party Services)</h3>
+                <p>本網站為了維持營運，使用以下第三方服務：</p>
+                <ul>
+                    <li><strong>Google AdSense:</strong> 我們使用 Google AdSense 來投放廣告。Google 及其合作夥伴可能會使用 Cookies（例如 DART Cookie）來根據您過去對本網站或網路上其他網站的訪問，向您顯示個人化廣告。</li>
+                    <li><strong>Google Analytics (可能使用):</strong> 我們可能使用 Google Analytics 來分析網站流量，以改善使用者體驗。這類工具會收集匿名的使用數據，例如您造訪的頁面、停留時間和瀏覽器類型。</li>
+                </ul>
+                <p>We use Google AdSense to serve ads. Google and its partners may use cookies to serve personalized ads based on your prior visits to this and other websites.</p>
+
+                <h3>3. 您的選擇與權利 (Your Choices & Rights)</h3>
+                <p>您可以隨時管理或停用 Cookies。您可以透過造訪 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 來選擇停用個人化廣告。您也可以透過瀏覽器設定來拒絕或刪除 Cookies。</p>
+                <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>. You can also refuse or delete cookies through your browser settings.</p>
+
+                <h3>4. 政策變更 (Changes to This Policy)</h3>
+                <p>我們保留隨時修改本隱私權政策的權利。任何重大變更都將發佈於此頁面。我們鼓勵您定期查看本頁面以獲取最新資訊。</p>
+                <p>We reserve the right to modify this policy at any time. We encourage you to review this page periodically for the latest information.</p>
+
+                <h3>5. 聯繫我們 (Contact Us)</h3>
+                <p>若您對本隱私權政策有任何疑問，歡迎隨時 <a href="mailto:skadoosh.ai.lab@gmail.com">與我們聯繫</a>。</p>
+                <p>If you have any questions about this Privacy Policy, please <a href="mailto:skadoosh.ai.lab@gmail.com">contact us</a>.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+    ========================================
+    [NEW] 統一的廣告容器與頁尾
+    ========================================
+    -->
+    <div id="google-ad-container">Google Ad Placeholder</div>
+    
+    <footer>
+        <div class="copyright">
+            &copy; 2025 餐飲專業工具箱 - Culinary Toolkit. All rights reserved.
+        </div>
+    </footer>
+
+
+    <!-- 
+    ========================================
+    [SCRIPT] 合併所有 JavaScript 
+    ========================================
+    -->
+    <script>
+        // --- [NEW] SPA 導覽邏輯 ---
+        
+        /**
+         * 顯示指定的頁面，並隱藏其他頁面
+         * @param {string} pageIdToShow - 要顯示的頁面 ID (例如 "calculator", "converter")
+         */
+        function showPage(pageIdToShow) {
+            // 1. 隱藏所有頁面
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 2. 顯示目標頁面
+            const targetPage = document.getElementById(`page-${pageIdToShow}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // 3. 更新導覽列的 'active' 狀態
+            document.querySelectorAll('.main-nav a').forEach(link => {
+                if (link.dataset.page === pageIdToShow) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // 4. 切換頁面時滾動到頂部
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * 綁定 SPA 導覽事件
+         */
+        function initSPAnavigation() {
+            document.querySelectorAll('.main-nav a, a[data-page-link]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // 檢查是 data-page 還是 data-page-link
+                    const pageId = e.currentTarget.dataset.page || e.currentTarget.dataset.pageLink;
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+        }
+
+        // --- 1. 食譜成本計算機 (Calculator) 邏輯 ---
+
+        /**
+         * 初始化成本計算機
+         */
+        function initCostCalculator() {
+            // 獲取元素
+            const electricityCostInput = document.getElementById('electricity-cost');
+            const gasCostInput = document.getElementById('gas-cost');
+            const markupSelect = document.getElementById('markup');
+            const servingsInput = document.getElementById('servings');
+            const ingredientsList = document.getElementById('ingredients-list');
+            const cookingStepsList = document.getElementById('cooking-steps-list');
+            const totalIngredientCostEl = document.getElementById('total-ingredient-cost');
+            const totalCookingCostEl = document.getElementById('total-cooking-cost');
+            const grandTotalCostEl = document.getElementById('grand-total-cost');
+            const costPerServingEl = document.getElementById('cost-per-serving');
+            const suggestedPriceEl = document.getElementById('suggested-price');
+            const totalRevenueEl = document.getElementById('total-revenue');
+
+            // 常數
+            const APPLIANCE_POWER = {
+                oven: 3.0, microwave: 1.2, induction_cooker: 1.8, air_fryer: 1.5,
+                rice_cooker: 0.8, gas_stove: 1, portable_gas_stove: 1,
+            };
+            const unitToBase = {
+                'g': 1, 'kg': 1000, 'lb': 453.592, 'oz': 28.35,
+                'ml': 1, 'L': 1000, 'tsp': 4.92, 'tbsp': 14.79, 'cup': 236.59, 'floz': 29.57,
+                'piece': 1
+            };
+
+            // 核心計算函式
+            function calculateAll() {
+                let totalIngredientCost = 0;
+                const ingredientRows = ingredientsList.querySelectorAll('.ingredient-row');
+                ingredientRows.forEach(row => {
+                    const purchasePrice = parseFloat(row.querySelector('.purchase-price').value) || 0;
+                    const purchaseQty = parseFloat(row.querySelector('.purchase-qty').value) || 0;
+                    const purchaseUnit = row.querySelector('.purchase-unit').value;
+                    const usedQty = parseFloat(row.querySelector('.used-qty').value) || 0;
+                    const usedUnit = row.querySelector('.used-unit').value;
+                    if (purchaseQty === 0) return;
+                    const purchaseQtyInBase = purchaseQty * (unitToBase[purchaseUnit] || 1);
+                    const usedQtyInBase = usedQty * (unitToBase[usedUnit] || 1);
+                    const costPerBaseUnit = purchasePrice / purchaseQtyInBase;
+                    totalIngredientCost += costPerBaseUnit * usedQtyInBase;
+                });
+                
+                let totalCookingCost = 0;
+                const cookingRows = cookingStepsList.querySelectorAll('.cooking-row');
+                const electricityCost = parseFloat(electricityCostInput.value) || 0;
+                const gasCost = parseFloat(gasCostInput.value) || 0;
+                cookingRows.forEach(row => {
+                    const appliance = row.querySelector('.appliance').value;
+                    const timeInMinutes = parseFloat(row.querySelector('.cooking-time').value) || 0;
+                    const timeInHours = timeInMinutes / 60;
+                    if (appliance.includes('gas')) {
+                        totalCookingCost += timeInHours * gasCost;
+                    } else {
+                        const power = APPLIANCE_POWER[appliance] || 0;
+                        totalCookingCost += power * timeInHours * electricityCost;
+                    }
+                });
+
+                const grandTotal = totalIngredientCost + totalCookingCost;
+                const servings = parseFloat(servingsInput.value) || 1;
+                const costPerServing = grandTotal / servings;
+                const markup = parseFloat(markupSelect.value) || 0;
+
+                let suggestedPrice = 0;
+                if (markup < 100) {
+                    suggestedPrice = costPerServing / (1 - (markup / 100));
+                } else {
+                    suggestedPrice = Infinity;
+                }
+
+                const totalRevenue = suggestedPrice === Infinity ? Infinity : suggestedPrice * servings;
+                
+                const formatCurrency = (value) => `NTD$ ${value.toFixed(2)}`;
+
+                totalIngredientCostEl.textContent = formatCurrency(totalIngredientCost);
+                totalCookingCostEl.textContent = formatCurrency(totalCookingCost);
+                grandTotalCostEl.textContent = formatCurrency(grandTotal);
+                costPerServingEl.textContent = formatCurrency(costPerServing);
+                
+                if (suggestedPrice === Infinity) {
+                    suggestedPriceEl.textContent = 'N/A';
+                    totalRevenueEl.textContent = 'N/A';
+                } else {
+                    suggestedPriceEl.textContent = formatCurrency(suggestedPrice);
+                    totalRevenueEl.textContent = formatCurrency(totalRevenue);
+                }
+            }
+
+            // UI 函式
+            function populateMarkupSelect() {
+                for (let i = 5; i <= 95; i += 5) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `${i}%`;
+                    markupSelect.appendChild(option);
+                }
+                markupSelect.value = "60"; 
+            }
+
+            function addIngredientRow() {
+                const div = document.createElement('div');
+                div.className = 'ingredient-row';
+                div.innerHTML = `
+                    <input type="text" placeholder="食材 (Ingredient)" class="ingredient-name">
+                    <input type="number" placeholder="進價" class="purchase-price" step="0.1" min="0">
+                    <input type="number" placeholder="數量" class="purchase-qty" step="0.1" min="0">
+                    <select class="purchase-unit">
+                        <optgroup label="重量 (Weight)"><option value="g">公克 (g)</option><option value="kg">公斤 (kg)</option><option value="lb">磅 (lb)</option><option value="oz">盎司 (oz)</option></optgroup>
+                        <optgroup label="容量 (Volume)"><option value="ml">毫升 (ml)</option><option value="L">公升 (L)</option></optgroup>
+                        <optgroup label="單位 (Unit)"><option value="piece">個 (piece)</option></optgroup>
+                    </select>
+                    <input type="number" placeholder="用量" class="used-qty" step="0.1" min="0">
+                    <select class="used-unit">
+                         <optgroup label="重量 (Weight)"><option value="g">公克 (g)</option><option value="kg">公斤 (kg)</option><option value="lb">磅 (lb)</option><option value="oz">盎司 (oz)</option></optgroup>
+                         <optgroup label="容量 (Volume)"><option value="ml">毫升 (ml)</option><option value="L">公升 (L)</option><option value="tsp">茶匙 (tsp)</option><option value="tbsp">湯匙 (tbsp)</option><option value="cup">杯 (cup)</option><option value="floz">液盎司 (fl oz)</option></optgroup>
+                         <optgroup label="單位 (Unit)"><option value="piece">個 (piece)</option></optgroup>
+                    </select>
+                    <button class="btn btn-danger delete-btn">X</button>
+                `;
+                ingredientsList.appendChild(div);
+            }
+
+            function addCookingStepRow() {
+                const div = document.createElement('div');
+                div.className = 'cooking-row';
+                div.innerHTML = `
+                    <select class="appliance">
+                        <option value="oven">電烤箱 (Oven)</option><option value="microwave">微波爐 (Microwave)</option><option value="gas_stove">瓦斯爐 (Gas Stove)</option>
+                        <option value="induction_cooker">IH電磁爐 (Induction Cooker)</option><option value="air_fryer">氣炸鍋 (Air Fryer)</option><option value="rice_cooker">電鍋/蒸煮 (Rice Cooker)</option>
+                        <option value="portable_gas_stove">可攜式瓦斯爐 (Portable Gas Stove)</option>
+                    </select>
+                    <input type="number" placeholder="分鐘 (Minutes)" class="cooking-time" step="1" min="0">
+                    <button class="btn btn-danger delete-btn">X</button>
+                `;
+                cookingStepsList.appendChild(div);
+            }
+
+            function resetAll() {
+                electricityCostInput.value = '5';
+                gasCostInput.value = '15';
+                markupSelect.value = "60"; 
+                document.getElementById('recipe-name').value = '';
+                servingsInput.value = '1';
+                ingredientsList.innerHTML = '';
+                cookingStepsList.innerHTML = '';
+                addIngredientRow();
+                calculateAll();
+            }
+
+            // 事件綁定 (使用 #page-calculator 作為根元素，避免跨頁面衝突)
+            const calculatorPage = document.getElementById('page-calculator');
+            
+            calculatorPage.addEventListener('click', function(e) {
+                const targetId = e.target.id;
+                const targetClassList = e.target.classList;
+
+                if (targetId === 'add-ingredient-btn') addIngredientRow();
+                else if (targetId === 'add-cooking-step-btn') addCookingStepRow();
+                else if (targetId === 'reset-all-btn') resetAll();
+                else if (targetClassList.contains('delete-btn')) {
+                    e.target.closest('.ingredient-row, .cooking-row').remove();
+                    calculateAll();
+                }
+            });
+            
+            calculatorPage.addEventListener('input', calculateAll);
+
+            // 初始化
+            populateMarkupSelect(); 
+            addIngredientRow();
+            calculateAll();
+        }
+
+
+        // --- 2. 烹飪單位換算 (Converter) 邏輯 ---
+        
+        /**
+         * 初始化單位換算器
+         */
+        function initUnitConverter() {
+            // 單位定義
+            const units = {
+                weight: {
+                    label: '重量 (Weight)',
+                    conversions: {
+                        'g': { name: '公克 (g)', toBase: val => val, fromBase: val => val },
+                        'kg': { name: '公斤 (kg)', toBase: val => val * 1000, fromBase: val => val / 1000 },
+                        'mg': { name: '毫克 (mg)', toBase: val => val / 1000, fromBase: val => val * 1000 },
+                        'oz': { name: '盎司 (oz)', toBase: val => val * 28.3495, fromBase: val => val / 28.3495 },
+                        'lb': { name: '磅 (lb)', toBase: val => val * 453.592, fromBase: val => val / 453.592 },
+                        'twn_catty': { name: '台斤 (Taiwan Catty)', toBase: val => val * 600, fromBase: val => val / 600 },
+                        'tael': { name: '兩 (Tael)', toBase: val => val * 37.5, fromBase: val => val / 37.5 },
+                        'qian': { name: '錢 (Qian)', toBase: val => val * 3.75, fromBase: val => val / 3.75 },
+                    }
+                },
+                volume: {
+                    label: '容量 (Volume)',
+                    conversions: {
+                        'ml': { name: '毫升 (ml)', toBase: val => val, fromBase: val => val },
+                        'cc': { name: '立方公分 (cc)', toBase: val => val, fromBase: val => val },
+                        'L': { name: '公升 (L)', toBase: val => val * 1000, fromBase: val => val / 1000 },
+                        'tsp_us': { name: '茶匙 (tsp, US)', toBase: val => val * 4.92892, fromBase: val => val / 4.92892 },
+                        'tbsp_us': { name: '湯匙 (tbsp, US)', toBase: val => val * 14.7868, fromBase: val => val / 14.7868 },
+                        'floz_us': { name: '液體盎司 (fl oz, US)', toBase: val => val * 29.5735, fromBase: val => val / 29.5735 },
+                        'cup_us': { name: '杯 (cup, US)', toBase: val => val * 236.588, fromBase: val => val / 236.588 },
+                        'pint_us': { name: '品脫 (pint, US)', toBase: val => val * 473.176, fromBase: val => val / 473.176 },
+                        'quart_us': { name: '夸脫 (quart, US)', toBase: val => val * 946.353, fromBase: val => val / 946.353 },
+                        'gallon_us': { name: '加侖 (gallon, US)', toBase: val => val * 3785.41, fromBase: val => val / 3785.41 },
+                        'floz_uk': { name: '液體盎司 (fl oz, UK)', toBase: val => val * 28.4131, fromBase: val => val / 28.4131 },
+                        'pint_uk': { name: '品脫 (pint, UK)', toBase: val => val * 568.261, fromBase: val => val / 568.261 },
+                        'quart_uk': { name: '夸脫 (quart, UK)', toBase: val => val * 1136.52, fromBase: val => val / 1136.52 },
+                        'gallon_uk': { name: '加侖 (gallon, UK)', toBase: val => val * 4546.09, fromBase: val => val / 4546.09 },
+                        'cup_au': { name: '澳制杯 (cup, AU)', toBase: val => val * 250, fromBase: val => val / 250 },
+                        'tbsp_au': { name: '澳制湯匙 (tbsp, AU)', toBase: val => val * 20, fromBase: val => val / 20 },
+                    }
+                },
+                temperature: {
+                    label: '溫度 (Temperature)',
+                    conversions: {
+                        'c': { name: '攝氏 (°C)', toBase: val => val, fromBase: val => val },
+                        'f': { name: '華氏 (°F)', toBase: val => (val - 32) * 5 / 9, fromBase: val => (val * 9 / 5) + 32 },
+                    }
+                },
+                energy: {
+                    label: '能量 (Energy)',
+                    conversions: {
+                        'kcal': { name: '卡路里 (kcal)', toBase: val => val, fromBase: val => val },
+                        'kj': { name: '千焦耳 (kJ)', toBase: val => val * 0.239006, fromBase: val => val / 0.239006 },
+                    }
+                },
+                length: {
+                    label: '長度 (Length)',
+                    conversions: {
+                        'cm': { name: '公分 (cm)', toBase: val => val, fromBase: val => val },
+                        'inch': { name: '英寸 (inch)', toBase: val => val * 2.54, fromBase: val => val / 2.54 },
+                    }
+                }
+            };
+
+            // 獲取元素
+            const inputA = document.getElementById('inputA');
+            const selectA = document.getElementById('selectA');
+            const inputB = document.getElementById('inputB');
+            const selectB = document.getElementById('selectB');
+            const swapButton = document.getElementById('swap-button');
+            const resetButton = document.getElementById('reset-button');
+            
+            let lastActiveInput = inputA; 
+
+            // 核心計算函式
+            function calculate() {
+                const sourceInput = lastActiveInput === inputA ? inputA : inputB;
+                const sourceSelect = lastActiveInput === inputA ? selectA : selectB;
+                const targetInput = lastActiveInput === inputA ? inputB : inputA;
+                const targetSelect = lastActiveInput === inputA ? selectB : selectA;
+
+                const val = parseFloat(sourceInput.value);
+                if (isNaN(val)) {
+                    targetInput.value = '';
+                    return;
+                }
+
+                const unitFrom = sourceSelect.value;
+                let unitTo = targetSelect.value;
+                const categoryFrom = findCategory(unitFrom);
+                let categoryTo = findCategory(unitTo);
+
+                if (categoryFrom !== categoryTo) {
+                    const newCategoryUnits = Object.keys(units[categoryFrom].conversions);
+                    let newTargetUnit = newCategoryUnits[0];
+                    if (newCategoryUnits.length > 1 && newTargetUnit === unitFrom) {
+                        newTargetUnit = newCategoryUnits[1];
+                    }
+                    targetSelect.value = newTargetUnit;
+                    unitTo = newTargetUnit;
+                }
+
+                const categoryData = units[categoryFrom];
+                const baseValue = categoryData.conversions[unitFrom].toBase(val);
+                const targetValue = categoryData.conversions[unitTo].fromBase(baseValue);
+                
+                targetInput.value = parseFloat(targetValue.toFixed(5));
+            }
+
+            function findCategory(unitKey) {
+                for (const category in units) {
+                    if (units[category].conversions[unitKey]) return category;
+                }
+                return null;
+            }
+
+            // UI 函式
+            function populateSelects() {
+                [selectA, selectB].forEach(selectElement => {
+                    selectElement.innerHTML = '';
+                    for (const category in units) {
+                        const optgroup = document.createElement('optgroup');
+                        optgroup.label = units[category].label;
+                        for (const unitKey in units[category].conversions) {
+                            const option = document.createElement('option');
+                            option.value = unitKey;
+                            option.textContent = units[category].conversions[unitKey].name;
+                            optgroup.appendChild(option);
+                        }
+                        selectElement.appendChild(optgroup);
+                    }
+                });
+            }
+            
+            function swapUnits() {
+                const tempSelectValue = selectA.value;
+                selectA.value = selectB.value;
+                selectB.value = tempSelectValue;
+                lastActiveInput = inputA;
+                calculate();
+            }
+
+            function resetConverter() {
+                inputA.value = '1';
+                lastActiveInput = inputA;
+                calculate();
+            }
+
+            // 事件綁定
+            inputA.addEventListener('input', () => { lastActiveInput = inputA; calculate(); });
+            inputB.addEventListener('input', () => { lastActiveInput = inputB; calculate(); });
+            selectA.addEventListener('change', () => { lastActiveInput = inputA; calculate(); });
+            selectB.addEventListener('change', () => { lastActiveInput = inputB; calculate(); });
+            swapButton.addEventListener('click', swapUnits);
+            resetButton.addEventListener('click', resetConverter);
+            
+            // 初始化
+            populateSelects();
+            selectA.value = 'oz';
+            selectB.value = 'g';
+            calculate();
+        }
+
+
+        // --- [NEW] 全域 DOM 載入完成後執行 ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initSPAnavigation();
+            initCostCalculator();
+            initUnitConverter();
+            
+            // 預設顯示 calculator 頁面
+            showPage('calculator'); 
+        });
+
+    </script>
+</body>
+</html>
+
